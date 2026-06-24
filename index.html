@@ -53,7 +53,7 @@
     <div class="container">
       <div class="row justify-content-lg-center">
         <div class="col-lg-3 text-center pb-3">
-          <img src="assets/images/profile_light.jpeg" class="user-image rounded-circle shadow-sm"
+          <img src="assets/images/photoCV.png" class="user-image rounded-circle shadow-sm"
             alt="Matteo Panza" style="width: 160px; height: 160px; object-fit: cover;">
         </div>
         <div class="col-lg-8">
@@ -200,7 +200,7 @@
                   <div class="mb-5">
                     <p class="mb-1"><span class="text-muted"
                         style="min-width:140px; display:inline-block; text-align:right; margin-right:12px;">E-mail</span>
-                      <a href="mailto:fcorcione02@gmail.com" class="text-dark"
+                      <a href="mailto:matteo23baronissi@gmail.com" class="text-dark"
                         style="text-decoration:none;">matteo23baronissi@gmail.com</a></p>
                     <p class="mb-1"><span class="text-muted"
                         style="min-width:140px; display:inline-block; text-align:right; margin-right:12px;">Institutional
@@ -1052,62 +1052,74 @@
     crossorigin="anonymous"></script>
 
   <script>
-    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+  document.addEventListener("DOMContentLoaded", function () {
+
+    /* =========================
+       DARK / LIGHT MODE
+    ========================= */
+
+    const toggleSwitch = document.querySelector('#checkbox');
     const themeLabel = document.querySelector('.theme-label');
-    const currentTheme = localStorage.getItem('theme');
 
-    if (currentTheme) {
-      document.documentElement.setAttribute('data-theme', currentTheme);
-      if (currentTheme === 'dark') {
-        toggleSwitch.checked = true;
-        document.body.classList.add('dark-mode');
-        if (themeLabel) themeLabel.textContent = 'Dark Mode';
-      }
-    }
-
-    function switchTheme(e) {
-      if (e.target.checked) {
+    function applyTheme(theme) {
+      if (theme === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
         document.body.classList.add('dark-mode');
-        localStorage.setItem('theme', 'dark');
+
+        if (toggleSwitch) toggleSwitch.checked = true;
         if (themeLabel) themeLabel.textContent = 'Dark Mode';
-      }
-      else {
+      } else {
         document.documentElement.setAttribute('data-theme', 'light');
         document.body.classList.remove('dark-mode');
-        localStorage.setItem('theme', 'light');
+
+        if (toggleSwitch) toggleSwitch.checked = false;
         if (themeLabel) themeLabel.textContent = 'Light Mode';
       }
+
+      localStorage.setItem('theme', theme);
     }
 
-    toggleSwitch.addEventListener('change', switchTheme, false);
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    applyTheme(savedTheme);
 
-    // Language Switcher Logic
+    if (toggleSwitch) {
+      toggleSwitch.addEventListener('change', function () {
+        applyTheme(this.checked ? 'dark' : 'light');
+      });
+    }
+
+
+    /* =========================
+       LANGUAGE SWITCH
+    ========================= */
+
     const langIt = document.querySelector('.lang-switch-option[data-lang="it"]');
     const langEn = document.querySelector('.lang-switch-option[data-lang="en"]');
-    const currentLang = localStorage.getItem('lang') || 'it';
 
     const metaDescriptions = {
-      it: "Portfolio di Matteo Panza — Junior Cybersecurity Specialist e Laureando Magistrale in Informatica, Curriculum Cybersecurity. Esperto in Cyber Threat Intellingence, Network & Security e Monitoring Software Engineering.",
-      en: "Matteo Panza's Portfolio — Junior Cybersecurity Specialist and M.Sc. Student in Cybersecurity. Expert in Cyber Threat Intellingence, Network & Security Monitoring Software Engineering."
+      it: "Portfolio di Matteo Panza — Junior Cybersecurity Specialist e Laureando Magistrale in Informatica, Curriculum Cybersecurity.",
+      en: "Matteo Panza's Portfolio — Junior Cybersecurity Specialist and M.Sc. Student in Cybersecurity."
     };
+
     const ogDescriptions = {
-      it: "Laureando Magistrale in Cybersecurity @ UniSa. Appassionato di Cyber Threat Intellingence, Network & Security Monitoring e full-stack development.",
-      en: "M.Sc. Student in Cybersecurity @ UniSa. Passionate about Cyber Threat Intellingence, Network & Security Monitoring e full-stack development."
+      it: "Laureando Magistrale in Cybersecurity @ UniSa. Appassionato di Cyber Threat Intelligence, Network & Security Monitoring e full-stack development.",
+      en: "M.Sc. Student in Cybersecurity @ UniSa. Passionate about Cyber Threat Intelligence, Network & Security Monitoring and full-stack development."
     };
 
     function setLanguage(lang) {
       document.documentElement.setAttribute('lang', lang);
       localStorage.setItem('lang', lang);
 
-      // Update active classes on switcher
-      if (lang === 'it') {
-        if (langIt) langIt.classList.add('active');
-        if (langEn) langEn.classList.remove('active');
-      } else {
-        if (langEn) langEn.classList.add('active');
-        if (langIt) langIt.classList.remove('active');
-      }
+      document.querySelectorAll('.lang-it').forEach(function (el) {
+        el.style.display = lang === 'it' ? '' : 'none';
+      });
+
+      document.querySelectorAll('.lang-en').forEach(function (el) {
+        el.style.display = lang === 'en' ? '' : 'none';
+      });
+
+      if (langIt) langIt.classList.toggle('active', lang === 'it');
+      if (langEn) langEn.classList.toggle('active', lang === 'en');
 
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute('content', metaDescriptions[lang]);
@@ -1119,16 +1131,22 @@
       if (twitterDesc) twitterDesc.setAttribute('content', ogDescriptions[lang]);
     }
 
-    // Set initial language
-    setLanguage(currentLang);
+    const savedLang = localStorage.getItem('lang') || 'it';
+    setLanguage(savedLang);
 
     if (langIt) {
-      langIt.addEventListener('click', () => setLanguage('it'));
+      langIt.addEventListener('click', function () {
+        setLanguage('it');
+      });
     }
+
     if (langEn) {
-      langEn.addEventListener('click', () => setLanguage('en'));
+      langEn.addEventListener('click', function () {
+        setLanguage('en');
+      });
     }
+
+  });
   </script>
 </body>
-
 </html>
